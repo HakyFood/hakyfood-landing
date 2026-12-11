@@ -407,10 +407,15 @@ const ITEMS = [
 // Moi phan tu la 1 ngay: date (dd/mm/yyyy), label (Thu/Chu Nhat), matches (gio da theo gio Viet Nam, da sap xep tang dan).
 // comp: ten giai (NHA = Ngoai hang Anh, La Liga, Serie A...)
 const SCHEDULE = [
-  {date:'11/12/2026', label:'Thứ Sáu', matches:[]},
   {date:'12/12/2026', label:'Thứ Bảy', matches:[
     {time:'22:00', teamA:'Liverpool', teamB:'Leeds', comp:'NHA'},
     {time:'23:15', teamA:'PSG', teamB:'Paris FC', comp:'Ligue 1'},
+  ]},
+  {date:'13/12/2026', label:'Chủ Nhật', matches:[
+    {time:'00:30', teamA:'Man City', teamB:'Chelsea', comp:'NHA'},
+    {time:'00:30', teamA:'Malaga', teamB:'Barcelona', comp:'La Liga'},
+    {time:'21:00', teamA:'Arsenal', teamB:'Bournemouth', comp:'NHA'},
+    {time:'23:30', teamA:'Hoffenheim', teamB:'Bayern Munich', comp:'Bundesliga'},
   ]},
 ];
 

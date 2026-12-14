@@ -258,7 +258,7 @@ const CATS = [
 const ITEMS = [
   // --- GOI Y NEN THU ---
   {cats:['goi-y','com'], name:'Cơm gà nướng mật ong', desc:'Đùi gà nướng mật ong, cơm trắng, dưa leo', price:'70.000', img:'com-ga-nuong-mat-ong', emoji:'🍗', schedule:'Thứ 2-4-6 · 33 suất', badge:'Đặc biệt'},
-  {cats:['com'], name:'Cơm thịt nướng Hàn Quốc', desc:'Cơm trắng + thịt nướng + kim chi', price:'80.000', img:'com-thit-nuong-han-quoc', emoji:'🥘', schedule:'Thứ 3-5-7 · 27 suất', badge:'Đặc biệt'},
+  {cats:['com'], name:'Cơm thịt nướng Hàn Quốc', desc:'Cơm trắng + thịt nướng + kim chi', price:'75.000', img:'com-thit-nuong-han-quoc', emoji:'🥘', schedule:'Thứ 3-5-7 · 27 suất', badge:'Đặc biệt'},
   {cats:['com-rang'], name:'Cơm rang Đông Phương', desc:'Lườn ngỗng, lạp xưởng, rau củ, hành lá, sốt Bắc Kinh', price:'65.000', img:'com-rang-dong-phuong', emoji:'🍚', badge:'Best Seller'},
   {cats:['do-uong'], name:'Sen Dừa Trân Châu', desc:'Trân châu dừa, thạch củ năng', price:'45.000', img:'sen-dua-tran-chau', emoji:'🥥'},
 
@@ -280,8 +280,7 @@ const ITEMS = [
   {cats:['goi-y','com'], name:'Cơm thịt rang cháy cạnh', desc:'Thịt ba chỉ rang cháy cạnh đậm đà', price:'70.000', img:'com-thit-rang-chay-canh', emoji:'🍚', badge:'Best Seller'},
   {cats:['com'], name:'Cơm thịt heo xào hành tây', desc:'Thịt heo xào hành tây', price:'70.000', img:'com-thit-heo-xao-hanh-tay', emoji:'🍚'},
   {cats:['com'], name:'Cơm thịt heo xào sả ớt', desc:'', price:'70.000', img:'com-thit-heo-xao-sa-ot', emoji:'🍚', badge:'Mới'},
-  {cats:['com'], name:'Cơm ba chỉ tóp mỡ sốt cà chua', desc:'', price:'75.000', img:'com-ba-chi-toc-mo-sot-ca-chua', emoji:'🍚', badge:'Mới'},
-  {cats:['com'], name:'Cơm chân giò hầm Hàn Quốc', desc:'Chân giò hầm kiểu Hàn Quốc, đậm vị', price:'80.000', img:'com-chan-gio-ham-han-quoc', emoji:'🍖'},
+  {cats:['com'], name:'Cơm chân giò hầm Hàn Quốc', desc:'Chân giò hầm kiểu Hàn Quốc, đậm vị', price:'75.000', img:'com-chan-gio-ham-han-quoc', emoji:'🍖'},
 
   // --- COM (thit ga) ---
   {cats:['com'], name:'Cơm gà viên chiên Hàn Quốc', desc:'Gà viên chiên, sốt chua ngọt hoặc cay ngọt', price:'65.000', img:'com-ga-vien-chien-han-quoc', emoji:'🍗'},
@@ -345,7 +344,7 @@ const ITEMS = [
   {cats:['an-vat'], name:'Combo ăn vặt 2', desc:'Tôm viên, cá viên, chả xoắn, tôm surimi, rau củ viên, viên hồ lô, nem chua rán, ngô chiên, dưa chuột, tương ớt — 2-3 người', price:'100.000', img:'combo-an-vat-2', emoji:'📦'},
 
   // --- MON NHAU NHAM NHI ---
-  {cats:['nhau'], name:'Set cuộn chân giò Hàn Quốc', desc:'Cho 2-3 người', price:'300.000', img:'set-cuon-chan-gio-han-quoc', emoji:'🍖'},
+  {cats:['nhau'], name:'Set cuộn chân giò Hàn Quốc', desc:'Cho 2-3 người', price:'200.000', img:'set-cuon-chan-gio-han-quoc', emoji:'🍖'},
   {cats:['nhau'], name:'Set thịt nướng Hàn Quốc', desc:'250gr, kèm rau, kim chi, sốt chấm — 1-2 người', price:'150.000', img:'set-thit-nuong-han-quoc', emoji:'🍖'},
   {cats:['nhau'], name:'Nem chua lá ổi', desc:'Nem chua cuốn lá ổi', price:'45.000', img:'nem-chua-la-oi', emoji:'🌿'},
   {cats:['nhau'], name:'Nem bùi lá sung', desc:'Nem bùi cuốn lá sung', price:'50.000', img:'nem-bui-la-sung', emoji:'🌿'},
@@ -407,16 +406,11 @@ const ITEMS = [
 // Moi phan tu la 1 ngay: date (dd/mm/yyyy), label (Thu/Chu Nhat), matches (gio da theo gio Viet Nam, da sap xep tang dan).
 // comp: ten giai (NHA = Ngoai hang Anh, La Liga, Serie A...)
 const SCHEDULE = [
-  {date:'13/12/2026', label:'Chủ Nhật', matches:[
-    {time:'00:30', teamA:'Man City', teamB:'Chelsea', comp:'NHA'},
-    {time:'00:30', teamA:'Malaga', teamB:'Barcelona', comp:'La Liga'},
-    {time:'21:00', teamA:'Arsenal', teamB:'Bournemouth', comp:'NHA'},
-    {time:'23:30', teamA:'Hoffenheim', teamB:'Bayern Munich', comp:'Bundesliga'},
-  ]},
   {date:'14/12/2026', label:'Thứ Hai', matches:[
     {time:'02:00', teamA:'Crystal Palace', teamB:'Man United', comp:'NHA'},
     {time:'03:00', teamA:'Real Madrid', teamB:'Osasuna', comp:'La Liga'},
   ]},
+  {date:'15/12/2026', label:'Thứ Ba', matches:[]},
 ];
 
 // ===== RENDER LICH THI DAU =====

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>[PREVIEW] HakyFood - Thực đơn ảnh & video | Mùa World Cup 2026</title>
+<meta name="description" content="Xem ảnh và video thực tế từng món tại HakyFood - Ship đồ ăn đêm Hà Nội. Đặt hàng qua Facebook, Zalo, Grab.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; background:#0d0d1a; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background:#1a1a2e;
+    color:#e0e0e0;
+    padding-bottom:90px;
+    max-width:480px;
+    margin:0 auto;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+  }
+  /* HERO - anh banner */
+  .hero {
+    text-align:center;
+    border-bottom:3px solid #ffba08;
+    background:#0d0d1a;
+  }
+  .hero img { width:100%; height:auto; display:block; }
+
+  /* LICH THI DAU - cap nhat hang ngay */
+  .matches-section {
+    margin:14px 16px 0; background:#16213e; border:1px solid #ffba08; border-radius:14px;
+    padding:12px 16px;
+  }
+  .matches-section .matches-title {
+    font-size:13px; font-weight:800; color:#ffba08; text-transform:uppercase; letter-spacing:1px;
+    margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .matches-section .matches-title .matches-date {
+    font-size:12px; color:#fff; font-weight:800; text-transform:none; letter-spacing:0.3px;
+    background:#e85d04; padding:4px 10px; border-radius:8px;
+  }
+  .matches-day + .matches-day { margin-top:12px; }
+  .matches-day-title {
+    font-size:12px; font-weight:800; color:#fff; text-transform:none; letter-spacing:0.3px;
+    background:#e85d04; display:table; margin-left:auto; padding:3px 10px; border-radius:8px; margin-bottom:4px;
+  }
+  .match-row {
+    display:grid; grid-template-columns:44px 1fr auto 1fr 46px; align-items:center; gap:6px;
+    padding:8px 0; border-bottom:1px solid #2d3f56; font-size:13px;
+  }
+  .match-row:last-child { border-bottom:none; }
+  .match-row .match-time {
+    background:#1b6b3a; color:#fff; font-weight:800; font-size:11px;
+    padding:4px 6px; border-radius:8px; text-align:center;
+  }
+  .match-row .match-team { font-weight:700; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .match-row .match-team-a { text-align:right; }
+  .match-row .match-team-b { text-align:left; }
+  .match-row .match-vs { color:#e85d04; font-weight:800; text-align:center; padding:0 2px; }
+  .match-row .match-comp {
+    font-size:9px; font-weight:700; color:#9ab0c9; background:#0f3460;
+    padding:2px 6px; border-radius:6px; white-space:nowrap; text-transform:uppercase;
+    text-align:center; overflow:hidden; text-overflow:ellipsis;
+  }
+  .matches-empty { font-size:12px; color:#9a9a9a; text-align:center; padding:6px 0; }
+
+  /* NAV PILLS - chuyen huong danh muc */
+  .nav-pills {
+    position:sticky; top:0; z-index:6;
+    background:#0d0d1a;
+    padding:12px 16px 14px; display:flex; gap:8px; overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    border-bottom:2px solid #ffba08;
+    scrollbar-width:thin; scrollbar-color:#ffba08 #16213e;
+  }
+  .nav-pills::-webkit-scrollbar{ height:5px; }
+  .nav-pills::-webkit-scrollbar-track{ background:#16213e; border-radius:10px; }
+  .nav-pills::-webkit-scrollbar-thumb{ background:#ffba08; border-radius:10px; }
+  .nav-pills::-webkit-scrollbar-thumb:hover{ background:#e85d04; }
+  .nav-pills a {
+    flex-shrink:0; padding:8px 16px; border-radius:20px; font-size:13px; font-weight:600;
+    background:#16213e; border:1px solid #2d3f56; color:#9ab0c9; white-space:nowrap;
+    text-decoration:none; transition:all .2s;
+    display:flex; align-items:center; gap:5px;
+  }
+  .nav-pills a:hover {
+    border-color:#ffba08; color:#ffba08; background:#1a1a2e;
+  }
+  .nav-pills a.active {
+    background:#1b6b3a; color:#ffba08; border-color:#1b6b3a;
+    box-shadow:0 0 10px rgba(255,186,8,0.35), 0 0 20px rgba(27,107,58,0.4);
+    font-weight:700;
+  }
+  .nav-pills a .nav-emoji { font-size:15px; }
+
+  /* SECTION HEADERS */
+  .section-title {
+    margin:22px 16px 10px; font-size:14px; font-weight:800; color:#ffba08;
+    text-transform:uppercase; letter-spacing:1px; display:flex; align-items:center; gap:6px;
+    scroll-margin-top:64px;
+  }
+
+  /* GRID */
+  .grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:0 16px;
+  }
+  .card {
+    background:#16213e; border:1px solid #2d3f56; border-radius:16px; overflow:hidden;
+  }
+  .card .media {
+    aspect-ratio:1/1; position:relative; overflow:hidden;
+    background:repeating-linear-gradient(135deg, #0f3460 0px, #0f3460 18px, #16213e 18px, #16213e 36px);
+  }
+  .card .media .placeholder {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:46px;
+  }
+  .card .media .placeholder.no-img {
+    font-size:13px; font-weight:700; color:#5a6b85; text-transform:uppercase; letter-spacing:1px;
+  }
+  .card .media img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  }
+  .card .badge {
+    position:absolute; top:8px; left:8px; background:#e85d04; color:#fff; z-index:2;
+    font-size:10px; font-weight:800; padding:3px 8px; border-radius:10px;
+  }
+  .card .badge.wc { background:#1b6b3a; }
+  .card .body { padding:10px 12px 14px; }
+  .card .name { font-size:14px; font-weight:700; color:#fff; line-height:1.3; margin-bottom:4px; text-transform:lowercase; }
+  .card .name::first-letter { text-transform:uppercase; }
+  .card .name.combo-name { text-transform:none; }
+  .card .desc { font-size:11px; color:#9ab0c9; line-height:1.4; margin-bottom:6px; }
+  .card .price { font-size:14px; font-weight:800; color:#ffba08; }
+  .card .price .old-price { color:#9a9a9a; font-weight:400; text-decoration:line-through; font-size:11px; margin-left:4px; }
+  .card .schedule { font-size:10px; color:#1b6b3a; background:#eafbe7; display:inline-block; padding:2px 7px; border-radius:8px; margin-top:4px; font-weight:700; }
+
+  /* NOTE BOX - topping / ghi chu them */
+  .note-box {
+    margin:10px 16px 0; background:#0f3460; border:1px solid #2d3f56; border-radius:12px;
+    padding:10px 14px; font-size:11px; color:#c8d6e5; line-height:1.7;
+  }
+  .note-box b { color:#ffba08; }
+  .note-box + .note-box { margin-top:8px; }
+
+  /* PROMO */
+  .promo {
+    margin:20px 16px 16px; background:#16213e; border:1px solid #ffba08; border-radius:14px;
+    padding:14px 16px; font-size:12px; color:#c8d6e5; line-height:1.8;
+  }
+  .promo b { color:#ffba08; }
+  .promo div { margin-top:4px; }
+  .promo div:first-child { margin-top:0; }
+  .promo .hl { color:#e85d04; font-weight:800; }
+
+  /* FLOATING CTA */
+  .floating-cta {
+    position:fixed; bottom:0; left:0; right:0; padding:12px 16px;
+    background:#16213e; border-top:1px solid #2d3f56;
+    display:flex; gap:10px; z-index:7;
+    max-width:480px; margin:0 auto;
+  }
+  .floating-cta a {
+    flex:1; text-align:center; padding:13px; border-radius:12px; font-weight:700;
+    font-size:13px; text-decoration:none; color:#fff;
+  }
+  .btn-fb { background:#1877f2; }
+  .btn-shopee { background:#ee4d2d; }
+  .btn-grab { background:#00B14F; }
+
+  /* GACHA CTA - nut dan sang Dem Nay An Gi */
+  .gacha-cta-wrap { margin:14px 16px 0; display:flex; gap:10px; }
+  .gacha-cta {
+    flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
+    background:linear-gradient(135deg,#ff6b35,#ffba08); color:#1a1a2e;
+    font-weight:800; font-size:13px; text-decoration:none; border:0; font-family:inherit; cursor:pointer;
+    padding:14px 8px; border-radius:14px; text-align:center;
+    box-shadow:0 4px 14px rgba(255,186,8,0.35);
+    animation:gacha-pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes gacha-pulse {
+    0%, 100% { transform:scale(1); }
+    50% { transform:scale(1.02); }
+  }
+
+  /* RESPONSIVE - man hinh rong (may tinh/tablet) */
+  @media (min-width: 600px) {
+    body {
+      max-width:680px;
+      box-shadow:0 0 60px rgba(0,0,0,0.6);
+      border-left:1px solid #2d3f56;
+      border-right:1px solid #2d3f56;
+    }
+    .floating-cta { max-width:680px; }
+    .grid { grid-template-columns:1fr 1fr 1fr; gap:16px; }
+    .card .name { font-size:15px; }
+    .card .price { font-size:15px; }
+    .nav-pills { justify-content:center; flex-wrap:wrap; overflow-x:visible; }
+  }
+
+  /* TRA CUU PHI SHIP */
+  .ship-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.65); display:none;
+    align-items:center; justify-content:center; z-index:50; padding:16px;
+  }
+  .ship-overlay.open { display:flex; }
+  .ship-modal {
+    background:#fff; color:#222; width:100%; max-width:420px; max-height:92vh; overflow-y:auto;
+    border-radius:18px; box-shadow:0 10px 40px rgba(0,0,0,0.5); outline:none;
+  }
+  .ship-head {
+    background:#c1121f; color:#fff; display:flex; align-items:center; justify-content:space-between;
+    padding:14px 16px; border-radius:18px 18px 0 0;
+  }
+  .ship-head h2 { font-size:16px; font-weight:800; letter-spacing:1px; }
+  .ship-close {
+    background:rgba(255,255,255,0.2); color:#fff; border:0; width:32px; height:32px; border-radius:50%;
+    font-size:20px; line-height:1; cursor:pointer;
+  }
+  .ship-body { padding:14px 16px 16px; }
+  .ship-free {
+    background:linear-gradient(135deg,#ffba08,#ffd34d); border-radius:12px; text-align:center;
+    padding:12px 10px; color:#8a0f18;
+  }
+  .ship-free .big { font-size:20px; font-weight:900; }
+  .ship-free .sub { font-size:13px; font-weight:700; margin-top:2px; color:#5a1a00; }
+  .ship-guide { font-size:13px; line-height:1.5; margin:12px 0 10px; color:#333; }
+  .ship-map-btn {
+    display:block; text-align:center; background:linear-gradient(135deg,#ff6b35,#e85d04); color:#fff; text-decoration:none;
+    font-weight:800; font-size:14px; padding:13px; border-radius:12px;
+  }
+  .ship-label { display:block; font-size:13px; font-weight:700; margin:14px 0 6px; color:#333; }
+  .ship-input-wrap { display:flex; align-items:center; border:2px solid #ffba08; border-radius:12px; overflow:hidden; }
+  .ship-input-wrap input {
+    flex:1; min-width:0; border:0; outline:0; font-size:20px; font-weight:700; padding:11px 12px; color:#222;
+    font-family:inherit; background:#fff;
+  }
+  .ship-input-wrap span { padding:0 14px; font-weight:800; color:#c1121f; background:#fff6d6; align-self:stretch; display:flex; align-items:center; }
+  .ship-result {
+    margin-top:12px; border-radius:12px; padding:14px; text-align:center; background:#f6f6f6; min-height:74px;
+    display:flex; flex-direction:column; justify-content:center; gap:4px;
+  }
+  .ship-result .hint { font-size:13px; color:#777; }
+  .ship-result .err { font-size:13px; color:#c1121f; font-weight:700; }
+  .ship-result.ok { background:#fff6d6; border:2px solid #ffba08; }
+  .ship-result .lbl { font-size:12px; color:#7a5a00; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; }
+  .ship-result .fee { font-size:34px; font-weight:900; color:#c1121f; line-height:1.1; }
+  .ship-result .free-note {
+    margin-top:6px; font-size:13px; font-weight:800; color:#8a0f18; background:#ffba08; border-radius:8px; padding:6px 8px;
+  }
+  .ship-result.far { background:#fff0f0; border:2px solid #c1121f; }
+  .ship-result .far-msg { font-size:14px; font-weight:700; color:#8a0f18; line-height:1.45; }
+  .ship-fb-btn {
+    display:block; margin-top:8px; background:#1877f2; color:#fff; text-decoration:none; font-weight:800;
+    font-size:14px; padding:12px; border-radius:12px;
+  }
+  .ship-note { font-size:12px; color:#777; text-align:center; margin-top:12px; line-height:1.4; }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <img src="images/Background.jpg" alt="HakyFood - Ship đồ ăn đêm Hà Nội">
+  </div>
+
+  <div class="gacha-cta-wrap">
+    <a class="gacha-cta" href="https://demnayangi.netlify.app/" target="_blank" rel="noopener">🎲 Đêm Nay Ăn Gì</a>
+    <button type="button" class="gacha-cta" id="shipOpen">🚚 Tra Cứu Phí Ship</button>
+  </div>
+
+
+  <div class="matches-section" id="matchesSection">
+    <div class="matches-title">⚽ Lịch thi đấu <span class="matches-date" id="matchesDate"></span></div>
+    <div id="matchesList"></div>
+  </div>
+
+  <div class="promo">
+    <div style="font-weight:800;color:#ffba08;text-transform:uppercase;font-size:11px;letter-spacing:1px;">⏰ Khung giờ 10h30–13h30</div>
+    <div>🏷️ <span class="hl">Giảm 15%</span> giá bán món ăn</div>
+    <div style="font-weight:800;color:#ffba08;text-transform:uppercase;font-size:11px;letter-spacing:1px;margin-top:10px;">⏰ Khung giờ 18h30–21h00</div>
+    <div>🚚 <span class="hl">Freeship</span> đơn dưới 2km từ Ngã 6 Xã Đàn</div>
+    <div style="font-weight:800;color:#ffba08;text-transform:uppercase;font-size:11px;letter-spacing:1px;margin-top:10px;">🎉 Các chương trình khác</div>
+    <div>🥤 <span class="hl">Tặng</span> 1 đồ uống hoặc hoa quả tráng miệng với đơn trên <b>299k</b></div>
+    <div>🎉 <span class="hl">Freeship</span> với đơn trên <b>499k</b></div>
+    <div>💰 <span class="hl">Giảm 10%</span> tổng bill với đơn trên <b>999k</b></div>
+    <div>⭐ <span class="hl">Tặng</span> 1 Nước Ép Quýt với mỗi <b>5 lượt đánh giá 5 sao</b> trên Apps</div>
+  </div>
+
+  <nav class="nav-pills" id="navPills"></nav>
+
+  <div id="menu"></div>
+
+  <div class="floating-cta">
+    <a class="btn-fb" href="https://www.facebook.com/shipdoandemhaky" target="_blank">Facebook</a>
+    <a class="btn-shopee" href="https://shopeefood.vn/u/XBENmcW" target="_blank">Shopee Food</a>
+    <a class="btn-grab" href="https://r.grab.com/o/ZNFFNnmi" target="_blank">Grab Food</a>
+  </div>
+
+<script>
+// ===== DANH MUC =====
+// notes: cac ghi chu (topping, sot chấm, do them...) hien thi sau grid cua danh muc
+const CATS = [
+  {key:'goi-y', label:'🔥 Gợi ý nên thử'},
+  {key:'combo', label:'⚽ Combo Tiết Kiệm'},
+  {key:'dac-biet', label:'⭐ Món đặc biệt'},
+  {key:'com', label:'🍚 Cơm'},
+  {key:'canh-an-kem', label:'🥣 Canh ăn kèm'},
+  {key:'com-rang', label:'🍳 Cơm rang'},
+  {key:'mi-mien', label:'🍜 Mì / Miến'},
+  {key:'an-vat', label:'🍟 Đồ ăn vặt'},
+  {key:'nhau', label:'🍻 Món nhậu nhâm nhi'},
+  {key:'salad', label:'🥗 Salad'},
+  {key:'do-uong', label:'🥤 Đồ uống'},
+  {key:'trang-mieng', label:'🍉 Tráng miệng'},
+];
+
+// ===== TOAN BO MENU =====
+// cats: cac danh muc ma mon nay xuat hien (mon co the thuoc nhieu danh muc)
+const ITEMS = [
+  // --- GOI Y NEN THU ---
+  {cats:['goi-y','com'], name:'Cơm gà nướng mật ong', desc:'Đùi gà nướng mật ong, cơm trắng, dưa leo', price:'70.000', img:'com-ga-nuong-mat-ong', emoji:'🍗', schedule:'Thứ 2-4-6 · 33 suất', badge:'Đặc biệt'},
+  {cats:['com'], name:'Cơm thịt nướng Hàn Quốc', desc:'Cơm trắng + thịt nướng + kim chi', price:'75.000', img:'com-thit-nuong-han-quoc', emoji:'🥘', schedule:'Thứ 3-5-7 · 27 suất', badge:'Đặc biệt'},
+  {cats:['com-rang'], name:'Cơm rang Đông Phương', desc:'Lườn ngỗng, lạp xưởng, rau củ, hành lá, sốt Bắc Kinh', price:'65.000', img:'com-rang-dong-phuong', emoji:'🍚', badge:'Best Seller'},
+  {cats:['do-uong'], name:'Sen Dừa Trân Châu', desc:'Trân châu dừa, thạch củ năng', price:'45.000', img:'sen-dua-tran-chau', emoji:'🥥'},
+
+  // --- COMBO STREET FOOD ---
+  {cats:['combo'], name:'Combo Yên Lãng', desc:'Mì ý bò băm + Nem chua rán + Sâm dứa sữa', price:'120.000', oldPrice:'140.000', img:'combo-yen-lang', emoji:'🍝', badge:'Tiết kiệm 20k', badgeClass:'wc'},
+  {cats:['combo'], name:'Combo Thái Thịnh', desc:'Cơm rang Đông Phương + Gà viên chiên lắc phô mai + Sữa chua xoài', price:'155.000', oldPrice:'170.000', img:'combo-thai-thinh', emoji:'🍗', badge:'Tiết kiệm 15k', badgeClass:'wc'},
+  {cats:['combo'], name:'Combo Khương Trung', desc:'Cơm gà xào sả ớt + Nầm heo ướp sa tế + Nước ép quýt', price:'170.000', oldPrice:'190.000', img:'combo-khuong-trung', emoji:'🍢', badge:'Tiết kiệm 20k', badgeClass:'wc'},
+  {cats:['combo'], name:'Combo Thái Hà', desc:'Cơm rang chiến thần + Da gà chiên giòn + Sen dừa trân châu', price:'135.000', oldPrice:'155.000', img:'combo-thai-ha', emoji:'🍳', badge:'Tiết kiệm 20k', badgeClass:'wc'},
+  {cats:['combo'], name:'Combo Thanh Xuân', desc:'Cơm thịt heo xào hành tây + Sụn gà rang muối + Yakult đào', price:'165.000', oldPrice:'185.000', img:'combo-thanh-xuan', emoji:'🥗', badge:'Tiết kiệm 20k', badgeClass:'wc'},
+
+  // --- MON DAC BIET ---
+  {cats:['dac-biet'], name:'Tré Trộn Huế', desc:'Kèm phồng tôm; dưa leo, xoài, cóc; chả bò, nem chua, nem bì, trứng cút; rau răm, tỏi, đậu phộng, tiêu; nước trộn, muối tiêu', price:'85.000', img:'tre-tron-hue', emoji:'🥗'},
+  {cats:['dac-biet'], name:'Tré Trộn Bình Định', desc:'Kèm phồng tôm; dưa leo, xoài, cóc; chả bò, nem chua, nem bì, trứng cút; rau răm, tỏi, đậu phộng, tiêu; nước trộn, muối tiêu', price:'85.000', img:'tre-tron-binh-dinh', emoji:'🥗'},
+
+  // --- COM (thit heo) ---
+  {cats:['com'], name:'Cơm đậu hũ thịt băm sốt cà chua', desc:'Đậu hũ, thịt băm, sốt cà chua', price:'55.000', img:'com-dau-hu-thit-bam-sot-ca-chua', emoji:'🍚'},
+  {cats:['com'], name:'Cơm thịt rang cháy tỏi', desc:'Thịt rang cháy cạnh, tỏi phi', price:'70.000', img:'com-thit-rang-chay-toi', emoji:'🍚'},
+  {cats:['goi-y','com'], name:'Cơm thịt rang cháy cạnh', desc:'Thịt ba chỉ rang cháy cạnh đậm đà', price:'70.000', img:'com-thit-rang-chay-canh', emoji:'🍚', badge:'Best Seller'},
+  {cats:['com'], name:'Cơm thịt heo xào hành tây', desc:'Thịt heo xào hành tây', price:'70.000', img:'com-thit-heo-xao-hanh-tay', emoji:'🍚'},
+  {cats:['com'], name:'Cơm thịt heo xào sả ớt', desc:'', price:'70.000', img:'com-thit-heo-xao-sa-ot', emoji:'🍚', badge:'Mới'},
+  {cats:['com'], name:'Cơm chân giò hầm Hàn Quốc', desc:'Chân giò hầm kiểu Hàn Quốc, đậm vị', price:'75.000', img:'com-chan-gio-ham-han-quoc', emoji:'🍖'},
+
+  // --- COM (thit ga) ---
+  {cats:['com'], name:'Cơm gà viên chiên Hàn Quốc', desc:'Gà viên chiên, sốt chua ngọt hoặc cay ngọt', price:'65.000', img:'com-ga-vien-chien-han-quoc', emoji:'🍗'},
+  {cats:['com'], name:'Cơm gà xào sả ớt', desc:'Gà xào sả ớt cay nồng', price:'70.000', img:'com-ga-xao-sa-ot', emoji:'🍗', badge:'Best Seller'},
+
+  // --- COM (thit bo) ---
+  {cats:['com'], name:'Cơm bò sốt tiêu đen', desc:'Bò xào sốt tiêu đen thơm nồng', price:'75.000', img:'com-bo-sot-tieu-den', emoji:'🥩'},
+  {cats:['com'], name:'Cơm bò kho cà ri', desc:'Bò kho cà ri, cơm trắng', price:'80.000', img:'com-bo-kho-ca-ri', emoji:'🍛', badge:'Mới'},
+
+  // --- COM SUON ---
+  {cats:['com'], name:'Cơm sườn cay', desc:'Sườn chiên sốt cay đậm đà', price:'80.000', img:'com-suon-cay', emoji:'🍖'},
+  {cats:['com'], name:'Cơm sườn chiên mắm tỏi', desc:'Sườn chiên giòn, sốt mắm tỏi', price:'80.000', img:'com-suon-chien-mam-toi', emoji:'🍖'},
+  {cats:['com'], name:'Cơm sườn sốt chua ngọt', desc:'Sườn chiên sốt chua ngọt', price:'80.000', img:'com-suon-sot-chua-ngot', emoji:'🍖'},
+
+  // --- CANH AN KEM ---
+  {cats:['canh-an-kem'], name:'Canh chua thịt băm', desc:'Canh chua thịt băm', price:'15.000', img:'canh-chua-thit-bam', emoji:'🥣', badge:'Must Try'},
+  {cats:['canh-an-kem'], name:'Canh tôm bầu', desc:'Canh tôm bầu', price:'20.000', img:'canh-tom-bau', emoji:'🥣'},
+
+  // --- COM RANG (con lai) ---
+  {cats:['com-rang'], name:'Cơm rang Haky', desc:'Mực, tôm, rau củ, sốt Haky (cơm sẽ không khô)', price:'75.000', img:'com-rang-haky', emoji:'🍳'},
+  {cats:['com-rang'], name:'Cơm rang Hawaii', desc:'Tôm, dứa, lạp xưởng, rau củ, hành lá, sốt Haky', price:'75.000', img:'com-rang-hawaii', emoji:'🍳'},
+  {cats:['goi-y','com-rang'], name:'Cơm rang chiến thần', desc:'Lạp xưởng Kiên Giang, xúc xích, chà bông, nem lụi, rau củ', price:'65.000', img:'com-rang-chien-than', emoji:'🍳', badge:'Must Try'},
+  {cats:['com-rang'], name:'Cơm rang Hoàng Gia', desc:'Pate, lạp xưởng, xúc xích, rau củ', price:'65.000', img:'com-rang-hoang-gia', emoji:'🍚'},
+
+  // --- MI Y ---
+  {cats:['mi-mien'], name:'Mì Ý sốt kem nấm xúc xích', desc:'Kem, nấm, xúc xích', price:'65.000', img:'mi-y-sot-kem-nam-xuc-xich', emoji:'🍝'},
+  {cats:['mi-mien'], name:'Mì Ý sốt bò băm', desc:'Sốt cà chua', price:'65.000', img:'mi-y-sot-bo-bam', emoji:'🍝'},
+  {cats:['mi-mien'], name:'Mì Ý Carbonara', desc:'Thịt xông khói, sốt kem, nấm', price:'80.000', img:'mi-y-carbonara', emoji:'🍝'},
+
+  // --- MI XAO ---
+  {cats:['mi-mien'], name:'Mì xào bò', desc:'Bò, rau cải, hành tây, carot, nấm hương', price:'65.000', img:'mi-xao-bo', emoji:'🍜'},
+  {cats:['mi-mien'], name:'Mì xào hải sản', desc:'Mực, tôm, giá đỗ, carot, nấm hương', price:'70.000', img:'mi-xao-hai-san', emoji:'🍜'},
+  {cats:['mi-mien'], name:'Mì xào hoàng kim', desc:'Trứng non, bò, rau cải, hành tây, carot, nấm hương, sốt Haky', price:'75.000', img:'mi-xao-hoang-kim', emoji:'🍜'},
+
+  // --- MIEN XAO HAN QUOC ---
+  {cats:['mi-mien'], name:'Miến xào bò', desc:'Miến, bò, rau cải, hành tây, carot, sốt Haky', price:'75.000', img:'mien-xao-bo', emoji:'🍜'},
+  {cats:['mi-mien'], name:'Miến xào hải sản', desc:'Miến, mực, tôm, nấm hương, giá đỗ', price:'85.000', img:'mien-xao-hai-san', emoji:'🍜'},
+
+  // --- MI TRON (con lai) ---
+  {cats:['goi-y','mi-mien'], name:'Mì trộn Haky', desc:'2 gói mì, viên chiên thập cẩm, rau củ', price:'55.000', img:'mi-tron-haky', emoji:'🍜', badge:'Must Try'},
+  {cats:['goi-y','an-vat'], name:'Da gà chiên giòn', desc:'Da gà chiên giòn rụm, ăn vặt hoặc nhâm nhi', price:'45.000', img:'da-ga-chien-gion', emoji:'🍗', badge:'Must Try'},
+  {cats:['mi-mien'], name:'Mì trộn Bò', desc:'Mì trộn cùng bò xào', price:'55.000', img:'mi-tron-bo', emoji:'🍜'},
+  {cats:['mi-mien'], name:'Mì trộn Lườn ngỗng', desc:'Mì trộn cùng lườn ngỗng', price:'50.000', img:'mi-tron-luon-ngong', emoji:'🍜'},
+  {cats:['mi-mien'], name:'Mì trộn Xúc xích', desc:'2 cái xúc xích', price:'35.000', img:'mi-tron-xuc-xich', emoji:'🌭'},
+
+  // --- DO AN VAT ---
+  {cats:['an-vat'], name:'Da gà chiên giòn lắc phô mai', desc:'Da gà chiên giòn lắc phô mai', price:'55.000', img:'da-ga-chien-gion-pho-mai', emoji:'🧀'},
+  {cats:['an-vat'], name:'Da gà An Liễng', desc:'Da gà chiên An Liễng', price:'55.000', img:'da-ga-an-lieng', emoji:'🍗', badge:'Must Try'},
+  {cats:['an-vat'], name:'Gà viên chiên lắc phô mai', desc:'Gà viên chiên giòn lắc phô mai', price:'60.000', img:'ga-vien-chien-lac-pho-mai', emoji:'🧀'},
+  {cats:['an-vat'], name:'Gà viên chiên giòn', desc:'Gà viên chiên giòn', price:'60.000', img:'ga-vien-chien-gion', emoji:'🍗', badge:'Best Seller'},
+  {cats:['an-vat'], name:'Phồng tôm chấm pate', desc:'Phồng tôm chiên giòn, chấm pate', price:'50.000', img:'phong-tom-cham-pate', emoji:'🍤'},
+  {cats:['an-vat'], name:'Khoai tây chiên lắc phô mai', desc:'Khoai tây chiên lắc phô mai', price:'40.000', img:'khoai-tay-chien-lac-pho-mai', emoji:'🧀'},
+  {cats:['an-vat'], name:'Khoai tây chiên', desc:'Khoai tây chiên giòn', price:'30.000', img:'khoai-tay-chien', emoji:'🍟'},
+  {cats:['an-vat'], name:'Bắp xào bơ', desc:'', price:'35.000', img:'bap-xao-bo', emoji:'🌽', badge:'Mới'},
+  {cats:['an-vat'], name:'Bắp xào phô mai kéo sợi', desc:'', price:'55.000', img:'bap-xao-pho-mai-keo-soi', emoji:'🧀', badge:'Mới'},
+  {cats:['an-vat'], name:'Nem chua rán', desc:'Nem chua rán giòn', price:'35.000', img:'nem-chua-ran', emoji:'🍢'},
+  {cats:['an-vat'], name:'Lạp xưởng Hà Khẩu', desc:'Kèm ớt bột — 1 cái', price:'20.000', img:'lap-xuong-ha-khau', emoji:'🌭', badge:'Best Seller'},
+  {cats:['an-vat'], name:'Lạp xưởng thường', desc:'1 cái', price:'12.000', img:'lap-xuong-thuong', emoji:'🌭'},
+  {cats:['an-vat'], name:'Xúc xích', desc:'1 cái', price:'10.000', img:'xuc-xich', emoji:'🌭'},
+  {cats:['an-vat'], name:'Combo ăn vặt 1', desc:'Dành cho 1-2 người', price:'55.000', img:'combo-an-vat-1', emoji:'📦', badge:'Best Seller'},
+  {cats:['an-vat'], name:'Combo ăn vặt 2', desc:'Tôm viên, cá viên, chả xoắn, tôm surimi, rau củ viên, viên hồ lô, nem chua rán, ngô chiên, dưa chuột, tương ớt — 2-3 người', price:'100.000', img:'combo-an-vat-2', emoji:'📦'},
+
+  // --- MON NHAU NHAM NHI ---
+  {cats:['nhau'], name:'Set cuộn chân giò Hàn Quốc', desc:'Cho 2-3 người', price:'200.000', img:'set-cuon-chan-gio-han-quoc', emoji:'🍖'},
+  {cats:['nhau'], name:'Set cuộn thịt nướng Hàn Quốc', desc:'250gr, kèm rau, kim chi, sốt chấm — 1-2 người', price:'150.000', img:'set-thit-nuong-han-quoc', emoji:'🍖'},
+  {cats:['nhau'], name:'Nem chua lá ổi', desc:'Nem chua cuốn lá ổi', price:'45.000', img:'nem-chua-la-oi', emoji:'🌿'},
+  {cats:['nhau'], name:'Nem bùi lá sung', desc:'Nem bùi cuốn lá sung', price:'50.000', img:'nem-bui-la-sung', emoji:'🌿'},
+  {cats:['nhau'], name:'Nem tai lá sung', desc:'Nem tai cuốn lá sung', price:'55.000', img:'nem-tai-la-sung', emoji:'🌿'},
+  {cats:['nhau'], name:'Nầm heo ướp chao', desc:'Nầm heo nướng ướp chao', price:'80.000', img:'nam-heo-uop-chao', emoji:'🍖'},
+  {cats:['nhau'], name:'Nầm heo ướp sa tế', desc:'Nầm heo nướng ướp sa tế', price:'80.000', img:'nam-heo-uop-sa-te', emoji:'🍖'},
+  {cats:['nhau'], name:'Nầm heo sốt me', desc:'Nầm heo sốt me chua ngọt', price:'80.000', img:'nam-heo-sot-me', emoji:'🍖'},
+  {cats:['nhau'], name:'Trứng non cháy tỏi sa tế', desc:'Trứng non gà cháy tỏi sa tế', price:'75.000', img:'trung-non-chay-toi-sa-te', emoji:'🥚'},
+  {cats:['nhau'], name:'Trứng non cháy tiêu', desc:'Trứng non gà cháy tiêu', price:'75.000', img:'trung-non-chay-tieu', emoji:'🥚'},
+  {cats:['nhau'], name:'Trứng non sốt me bơ', desc:'Trứng non sốt me bơ béo ngậy', price:'75.000', img:'trung-non-sot-me-bo', emoji:'🥚'},
+  {cats:['nhau'], name:'Chân gà rang muối', desc:'5 chiếc', price:'65.000', img:'chan-ga-rang-muoi', emoji:'🍗'},
+  {cats:['nhau'], name:'Chân gà chiên mắm', desc:'5 chiếc', price:'65.000', img:'chan-ga-chien-mam', emoji:'🍗'},
+  {cats:['dac-biet'], name:'Chân gà sốt thái', desc:'Chua cay, hợp gu nhâm nhi', price:'85.000', img:'chan-ga-sot-thai', emoji:'🍢'},
+  {cats:['nhau'], name:'Sụn gà rang muối', desc:'Sụn gà chiên rang muối', price:'85.000', img:'sun-ga-rang-muoi', emoji:'🍗', badge:'Must Try'},
+  {cats:['nhau'], name:'Sụn gà chiên mắm', desc:'Sụn gà chiên mắm tỏi', price:'85.000', img:'sun-ga-chien-mam', emoji:'🍗'},
+  {cats:['nhau'], name:'Sụn gà hoàng kim', desc:'Sụn gà chiên giòn kèm sốt trứng muối', price:'95.000', img:'sun-ga-hoang-kim', emoji:'🍢'},
+  {cats:['nhau'], name:'Chim quay', desc:'1 con', price:'155.000', img:'chim-quay', emoji:'🍗'},
+
+  // --- SALAD ---
+  {cats:['salad'], name:'Salad Nhiệt Đới', desc:'Salad rau củ tươi nhiệt đới', price:'25.000', img:'salad-nhiet-doi', emoji:'🥗'},
+  {cats:['salad'], name:'Salad Lườn Ngỗng', desc:'Salad kèm lườn ngỗng', price:'40.000', img:'salad-luon-ngong', emoji:'🥗'},
+  {cats:['salad'], name:'Salad Thịt Hun Khói', desc:'Salad kèm thịt hun khói', price:'45.000', img:'salad-thit-hun-khoi', emoji:'🥗'},
+
+  // --- DO UONG (con lai) ---
+  {cats:['do-uong'], name:'Trà ô long nhài', desc:'Kèm trân châu trắng', price:'35.000', img:'tra-o-long-nhai', emoji:'🍵'},
+  {cats:['do-uong'], name:'Trà ô long nhài sữa', desc:'Kèm trân châu trắng', price:'35.000', img:'tra-o-long-nhai-sua', emoji:'🍵'},
+  {cats:['do-uong'], name:'Sữa chua chanh dây', desc:'Sữa chua kèm chanh dây', price:'35.000', img:'sua-chua-chanh-day', emoji:'🥤'},
+  {cats:['do-uong'], name:'Sữa chua xoài', desc:'Sữa chua kèm xoài', price:'35.000', img:'sua-chua-xoai', emoji:'🥤', badge:'Must Try'},
+  {cats:['do-uong'], name:'Sữa chua dâu', desc:'Sữa chua kèm dâu', price:'35.000', img:'sua-chua-dau', emoji:'🥤'},
+  {cats:['do-uong'], name:'Trà xoài chanh leo', desc:'Trà hoa quả xoài chanh leo', price:'35.000', img:'tra-xoai-chanh-leo', emoji:'🧋'},
+  {cats:['do-uong'], name:'Trà xoài đào', desc:'Trà hoa quả xoài đào', price:'35.000', img:'tra-xoai-dao', emoji:'🧋'},
+  {cats:['do-uong'], name:'Sen dừa lạnh', desc:'Sen dừa mát lạnh', price:'45.000', img:'sen-dua-lanh', emoji:'🥥'},
+  {cats:['do-uong'], name:'Trà chanh Haky', desc:'Trà chanh đặc trưng Haky', price:'20.000', img:'tra-chanh-haky', emoji:'🍋'},
+  {cats:['do-uong'], name:'Nước chanh', desc:'Nước chanh tươi', price:'20.000', img:'nuoc-chanh', emoji:'🍋'},
+  {cats:['do-uong'], name:'Trà tắc', desc:'Trà tắc giải khát', price:'15.000', img:'tra-tac', emoji:'🍋'},
+  {cats:['do-uong'], name:'Trà chanh', desc:'Trà chanh truyền thống', price:'15.000', img:'tra-chanh', emoji:'🍋'},
+  {cats:['goi-y','do-uong'], name:'Sâm dứa sữa thạch củ năng', desc:'Sâm dứa sữa kèm thạch củ năng', price:'35.000', img:'sam-dua-sua-thach-cu-nang', emoji:'🥤', badge:'Must Try'},
+  {cats:['goi-y','do-uong'], name:'Nước Ép Quýt', desc:'Nước ép quýt tươi', price:'40.000', img:'nuoc-ep-quyt', emoji:'🍊', badge:'Must Try'},
+  {cats:['do-uong'], name:'Nước ép dưa hấu', desc:'Nước ép dưa hấu tươi mát', price:'30.000', img:'ep-dua-hau', emoji:'🍉'},
+  {cats:['do-uong'], name:'Yakult đào', desc:'Kèm trân châu trắng', price:'30.000', img:'yakult-dao', emoji:'🥤'},
+  {cats:['do-uong'], name:'Yakult dâu', desc:'Kèm trân châu trắng', price:'30.000', img:'yakult-dau', emoji:'🥤'},
+  {cats:['do-uong'], name:'Nước lọc Dasani', desc:'Chai 500ml', price:'12.000', img:'nuoc-loc-dasani', emoji:'💧'},
+  {cats:['do-uong'], name:'Coca', desc:'Lon', price:'15.000', img:'coca', emoji:'🥤'},
+  {cats:['do-uong'], name:'Sting đỏ', desc:'Lon', price:'15.000', img:'sting-do', emoji:'🥤'},
+  {cats:['do-uong'], name:'Sprite', desc:'Lon', price:'15.000', img:'sprite', emoji:'🥤'},
+  {cats:['do-uong'], name:'Nước lệ chi', desc:'Kèm trân châu trắng', price:'30.000', img:'nuoc-le-chi', emoji:'🧋'},
+  {cats:['do-uong'], name:'Tắc lắc sữa', desc:'Kèm trân châu trắng', price:'30.000', img:'tac-lac-sua', emoji:'🧋'},
+  {cats:['do-uong'], name:'Chanh leo lắc sữa', desc:'Kèm trân châu trắng', price:'30.000', img:'chanh-leo-lac-sua', emoji:'🧋'},
+  {cats:['do-uong'], name:'Bia Tiger bạc', desc:'1 chai — làm vài lon cho đúng không khí cổ vũ', price:'25.000', img:'bia-tiger-bac', emoji:'🍺'},
+
+  // --- TRANG MIENG ---
+  {cats:['trang-mieng'], name:'Roi đỏ', desc:'300gr, kèm muối chấm', price:'50.000', img:'roi-do', emoji:'🍒'},
+  {cats:['trang-mieng'], name:'Dưa hấu', desc:'350gr, gọt sẵn', price:'25.000', img:'dua-hau', emoji:'🍉'},
+];
+
+// ===== LICH THI DAU 3 NGAY TOI =====
+// Cap nhat hang ngay luc 10h sang (tu dong, xem scheduled task).
+// Cap nhat thu cong: sua mang SCHEDULE roi luu file lai.
+// Moi phan tu la 1 ngay: date (dd/mm/yyyy), label (Thu/Chu Nhat), matches (gio da theo gio Viet Nam, da sap xep tang dan).
+// comp: ten giai (NHA = Ngoai hang Anh, La Liga, Serie A...)
+const SCHEDULE = [
+  {date:'19/12/2026', label:'Thứ Bảy', matches:[
+    {time:'02:30', teamA:'Bayern', teamB:'Werder Bremen', comp:'Bundesliga'},
+    {time:'22:00', teamA:'Man City', teamB:'Hull City', comp:'NHA'},
+  ]},
+  {date:'20/12/2026', label:'Chủ Nhật', matches:[
+    {time:'00:30', teamA:'Liverpool', teamB:'Tottenham', comp:'NHA'},
+    {time:'03:00', teamA:'Barcelona', teamB:'Real Sociedad', comp:'La Liga'},
+    {time:'03:00', teamA:'Milizac', teamB:'PSG', comp:'Cúp Pháp'},
+    {time:'23:30', teamA:'Arsenal', teamB:'Man United', comp:'NHA'},
+  ]},
+];
+
+// ===== RENDER LICH THI DAU =====
+const matchesDateEl = document.getElementById('matchesDate');
+const matchesListEl = document.getElementById('matchesList');
+if (matchesDateEl && SCHEDULE.length) {
+  matchesDateEl.textContent = `${SCHEDULE[0].label} · ${SCHEDULE[0].date}`;
+}
+if (matchesListEl) {
+  if (SCHEDULE.length) {
+    SCHEDULE.forEach((day, dayIndex) => {
+      const dayEl = document.createElement('div');
+      dayEl.className = 'matches-day';
+      const rowsHtml = day.matches.length
+        ? day.matches.map(m => `
+          <div class="match-row">
+            <div class="match-time">${m.time}</div>
+            <div class="match-team match-team-a">${m.teamA}</div>
+            <div class="match-vs">vs</div>
+            <div class="match-team match-team-b">${m.teamB}</div>
+            <div class="match-comp">${m.comp || ''}</div>
+          </div>`).join('')
+        : `<div class="matches-empty">Không có trận</div>`;
+      const dayTitleHtml = dayIndex > 0 ? `<div class="matches-day-title">${day.label} · ${day.date}</div>` : '';
+      dayEl.innerHTML = dayTitleHtml + rowsHtml;
+      matchesListEl.appendChild(dayEl);
+    });
+  } else {
+    matchesListEl.innerHTML = `<div class="matches-empty">Chưa có lịch — vẫn ship đồ ăn đêm bình thường 18h30–3h sáng nhé 🌙</div>`;
+  }
+}
+
+// ===== RENDER =====
+const menuEl = document.getElementById('menu');
+const navEl = document.getElementById('navPills');
+
+CATS.forEach(cat => {
+  const items = ITEMS.filter(it => it.cats.includes(cat.key));
+  if (!items.length) return;
+
+  // nav pill
+  const pill = document.createElement('a');
+  pill.href = '#cat-' + cat.key;
+  pill.dataset.cat = cat.key;
+  const labelParts = cat.label.match(/^(\S+)\s(.+)$/);
+  if (labelParts) {
+    pill.innerHTML = `<span class="nav-emoji">${labelParts[1]}</span>${labelParts[2]}`;
+  } else {
+    pill.textContent = cat.label;
+  }
+  navEl.appendChild(pill);
+
+  // section title
+  const title = document.createElement('div');
+  title.className = 'section-title';
+  title.id = 'cat-' + cat.key;
+  title.textContent = cat.label;
+  menuEl.appendChild(title);
+
+  // grid
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  items.forEach(it => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="media">
+        <div class="placeholder">${it.emoji}</div>
+        <img src="images/${it.img}.jpg" alt="${it.name}" onerror="this.style.display='none'; this.previousElementSibling.textContent='Đang cập nhật'; this.previousElementSibling.classList.add('no-img')">
+        ${it.badge ? `<div class="badge${it.badgeClass ? ' ' + it.badgeClass : ''}">${it.badge}</div>` : ''}
+      </div>
+      <div class="body">
+        <div class="name${it.cats.includes('combo') ? ' combo-name' : ''}">${it.name}</div>
+        ${it.cats.includes('combo') ? `<div class="desc">${it.desc}</div>` : ''}
+        <div class="price">${it.price}${it.oldPrice ? `<span class="old-price">${it.oldPrice}</span>` : ''}</div>
+        ${it.schedule ? `<div class="schedule">${it.schedule}</div>` : ''}
+      </div>`;
+    grid.appendChild(card);
+  });
+  menuEl.appendChild(grid);
+
+  // notes (topping, sot chấm, do them...)
+  (cat.notes || []).forEach(noteHtml => {
+    const note = document.createElement('div');
+    note.className = 'note-box';
+    note.innerHTML = noteHtml;
+    menuEl.appendChild(note);
+  });
+});
+
+// ===== SCROLLSPY: highlight pill dang xem =====
+const pills = [...navEl.querySelectorAll('a')];
+const sections = CATS.map(c => document.getElementById('cat-' + c.key)).filter(Boolean);
+if (pills.length) pills[0].classList.add('active');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id.replace('cat-', '');
+      pills.forEach(p => p.classList.toggle('active', p.dataset.cat === id));
+      const activePill = navEl.querySelector('a.active');
+      if (activePill) activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  });
+}, { rootMargin: '-110px 0px -75% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+
+
+  <div class="ship-overlay" id="shipOverlay" aria-hidden="true">
+    <div class="ship-modal" role="dialog" aria-modal="true" aria-labelledby="shipTitle" tabindex="-1">
+      <div class="ship-head">
+        <h2 id="shipTitle">TRA CỨU PHÍ SHIP</h2>
+        <button type="button" class="ship-close" id="shipClose" aria-label="Đóng">×</button>
+      </div>
+      <div class="ship-body">
+        <div class="ship-free">
+          <div class="big">FREESHIP DƯỚI 2 KM</div>
+          <div class="sub">Áp dụng từ 18h30 – 21h00</div>
+        </div>
+        <p class="ship-guide">Vui lòng tra cứu địa chỉ trên Google Maps, chọn <b>tuyến đường ô tô có số km ngắn nhất</b></p>
+        <a class="ship-map-btn" id="shipMapBtn" target="_blank" rel="noopener">📍 Mở Google Maps</a>
+        <label class="ship-label" for="shipKm">Số km trên Google Maps</label>
+        <div class="ship-input-wrap">
+          <input id="shipKm" type="text" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: 3,4">
+          <span>km</span>
+        </div>
+        <div class="ship-result" id="shipResult" aria-live="polite"></div>
+        <p class="ship-note">Phí giao hàng chính thức sẽ được nhân viên xác nhận khi đặt đơn.</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ===== TRA CUU PHI SHIP =====
+// Chinh cac hang so tai day khi doi chinh sach phi ship
+const SHIP = {
+  PER_KM: 5000,          // phi moi km (da lam tron)
+  BASE: 5000,            // phi co ban cong them
+  MAX_KM: 12,            // khoang cach toi da (km thuc te, chua lam tron)
+  FREE_UNDER_KM: 2,      // freeship neu khoang cach thuc te < so nay
+  FREE_HOURS: '18h30–21h00',
+  FANPAGE_URL: 'https://www.facebook.com/shipdoandemhaky',
+  MAPS_URL: 'https://www.google.com/maps/dir/?api=1&origin=%C4%90%C3%A0n%20X%C3%A3%20T%E1%BA%AFc%2C%20ph%E1%BB%91%20X%C3%A3%20%C4%90%C3%A0n%2C%20%C4%90%E1%BB%91ng%20%C4%90a%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam&travelmode=driving'
+};
+
+// Tinh phi ship tu chuoi nhap vao. Tra ve object mo ta trang thai.
+function shipCalc(raw) {
+  const text = String(raw == null ? '' : raw).trim().replace(',', '.');
+  if (text === '') return { status: 'empty' };
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(text)) return { status: 'invalid' };
+  const km = parseFloat(text);
+  if (!isFinite(km) || km <= 0) return { status: 'invalid' };
+  if (km > SHIP.MAX_KM) return { status: 'far', km: km };
+  const rounded = Math.round(km);
+  return {
+    status: 'ok',
+    km: km,
+    rounded: rounded,
+    fee: rounded * SHIP.PER_KM + SHIP.BASE,
+    freeship: km < SHIP.FREE_UNDER_KM
+  };
+}
+
+(function () {
+  const overlay = document.getElementById('shipOverlay');
+  const modal = overlay.querySelector('.ship-modal');
+  const input = document.getElementById('shipKm');
+  const result = document.getElementById('shipResult');
+  const money = n => n.toLocaleString('vi-VN') + 'đ';
+  document.getElementById('shipMapBtn').href = SHIP.MAPS_URL;
+
+  function render() {
+    const r = shipCalc(input.value);
+    result.className = 'ship-result';
+    if (r.status === 'empty') {
+      result.innerHTML = '<div class="hint">Nhập số km để xem phí giao hàng</div>';
+    } else if (r.status === 'invalid') {
+      result.innerHTML = '<div class="err">Vui lòng nhập số km hợp lệ (lớn hơn 0), ví dụ 3,4</div>';
+    } else if (r.status === 'far') {
+      result.className = 'ship-result far';
+      result.innerHTML = '<div class="far-msg">Bạn vui lòng nhắn tin qua Fanpage HakyFood để nhân viên kiểm tra và xác nhận khả năng giao hàng nhé!</div>' +
+        '<a class="ship-fb-btn" href="' + SHIP.FANPAGE_URL + '" target="_blank" rel="noopener">Nhắn tin Fanpage HakyFood</a>';
+    } else {
+      result.className = 'ship-result ok';
+      result.innerHTML = '<div class="lbl">Phí giao hàng dự kiến</div>' +
+        '<div class="fee">' + money(r.fee) + '</div>' +
+        (r.freeship ? '<div class="free-note">Freeship nếu đặt hàng từ ' + SHIP.FREE_HOURS + '</div>' : '');
+    }
+    try { sessionStorage.setItem('shipKm', input.value); } catch (e) {}
+  }
+
+  function open() {
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    modal.focus();
+  }
+  function close() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('shipOpen').addEventListener('click', open);
+  document.getElementById('shipClose').addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+  });
+  input.addEventListener('input', render);
+
+  try { const saved = sessionStorage.getItem('shipKm'); if (saved) input.value = saved; } catch (e) {}
+  render();
+})();
+</script>
+
+</body>
+</html>

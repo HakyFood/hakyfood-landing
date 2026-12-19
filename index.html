@@ -168,12 +168,12 @@
   .btn-grab { background:#00B14F; }
 
   /* GACHA CTA - nut dan sang Dem Nay An Gi */
-  .gacha-cta-wrap { margin:14px 16px 0; }
+  .gacha-cta-wrap { margin:14px 16px 0; display:flex; gap:10px; }
   .gacha-cta {
-    display:flex; align-items:center; justify-content:center; gap:8px;
+    flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
     background:linear-gradient(135deg,#ff6b35,#ffba08); color:#1a1a2e;
-    font-weight:800; font-size:14px; text-decoration:none;
-    padding:14px 16px; border-radius:14px; text-align:center;
+    font-weight:800; font-size:13px; text-decoration:none; border:0; font-family:inherit; cursor:pointer;
+    padding:14px 8px; border-radius:14px; text-align:center;
     box-shadow:0 4px 14px rgba(255,186,8,0.35);
     animation:gacha-pulse 2.2s ease-in-out infinite;
   }
@@ -196,6 +196,64 @@
     .card .price { font-size:15px; }
     .nav-pills { justify-content:center; flex-wrap:wrap; overflow-x:visible; }
   }
+
+  /* TRA CUU PHI SHIP */
+  .ship-overlay {
+    position:fixed; inset:0; background:rgba(0,0,0,0.65); display:none;
+    align-items:center; justify-content:center; z-index:50; padding:16px;
+  }
+  .ship-overlay.open { display:flex; }
+  .ship-modal {
+    background:#fff; color:#222; width:100%; max-width:420px; max-height:92vh; overflow-y:auto;
+    border-radius:18px; box-shadow:0 10px 40px rgba(0,0,0,0.5); outline:none;
+  }
+  .ship-head {
+    background:#c1121f; color:#fff; display:flex; align-items:center; justify-content:space-between;
+    padding:14px 16px; border-radius:18px 18px 0 0;
+  }
+  .ship-head h2 { font-size:16px; font-weight:800; letter-spacing:1px; }
+  .ship-close {
+    background:rgba(255,255,255,0.2); color:#fff; border:0; width:32px; height:32px; border-radius:50%;
+    font-size:20px; line-height:1; cursor:pointer;
+  }
+  .ship-body { padding:14px 16px 16px; }
+  .ship-free {
+    background:linear-gradient(135deg,#ffba08,#ffd34d); border-radius:12px; text-align:center;
+    padding:12px 10px; color:#8a0f18;
+  }
+  .ship-free .big { font-size:20px; font-weight:900; }
+  .ship-free .sub { font-size:13px; font-weight:700; margin-top:2px; color:#5a1a00; }
+  .ship-guide { font-size:13px; line-height:1.5; margin:12px 0 10px; color:#333; }
+  .ship-map-btn {
+    display:block; text-align:center; background:linear-gradient(135deg,#ff6b35,#e85d04); color:#fff; text-decoration:none;
+    font-weight:800; font-size:14px; padding:13px; border-radius:12px;
+  }
+  .ship-label { display:block; font-size:13px; font-weight:700; margin:14px 0 6px; color:#333; }
+  .ship-input-wrap { display:flex; align-items:center; border:2px solid #ffba08; border-radius:12px; overflow:hidden; }
+  .ship-input-wrap input {
+    flex:1; min-width:0; border:0; outline:0; font-size:20px; font-weight:700; padding:11px 12px; color:#222;
+    font-family:inherit; background:#fff;
+  }
+  .ship-input-wrap span { padding:0 14px; font-weight:800; color:#c1121f; background:#fff6d6; align-self:stretch; display:flex; align-items:center; }
+  .ship-result {
+    margin-top:12px; border-radius:12px; padding:14px; text-align:center; background:#f6f6f6; min-height:74px;
+    display:flex; flex-direction:column; justify-content:center; gap:4px;
+  }
+  .ship-result .hint { font-size:13px; color:#777; }
+  .ship-result .err { font-size:13px; color:#c1121f; font-weight:700; }
+  .ship-result.ok { background:#fff6d6; border:2px solid #ffba08; }
+  .ship-result .lbl { font-size:12px; color:#7a5a00; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; }
+  .ship-result .fee { font-size:34px; font-weight:900; color:#c1121f; line-height:1.1; }
+  .ship-result .free-note {
+    margin-top:6px; font-size:13px; font-weight:800; color:#8a0f18; background:#ffba08; border-radius:8px; padding:6px 8px;
+  }
+  .ship-result.far { background:#fff0f0; border:2px solid #c1121f; }
+  .ship-result .far-msg { font-size:14px; font-weight:700; color:#8a0f18; line-height:1.45; }
+  .ship-fb-btn {
+    display:block; margin-top:8px; background:#1877f2; color:#fff; text-decoration:none; font-weight:800;
+    font-size:14px; padding:12px; border-radius:12px;
+  }
+  .ship-note { font-size:12px; color:#777; text-align:center; margin-top:12px; line-height:1.4; }
 </style>
 </head>
 <body>
@@ -206,7 +264,9 @@
 
   <div class="gacha-cta-wrap">
     <a class="gacha-cta" href="https://demnayangi.netlify.app/" target="_blank" rel="noopener">🎲 Đêm Nay Ăn Gì</a>
+    <button type="button" class="gacha-cta" id="shipOpen">🚚 Tra Cứu Phí Ship</button>
   </div>
+
 
   <div class="matches-section" id="matchesSection">
     <div class="matches-title">⚽ Lịch thi đấu <span class="matches-date" id="matchesDate"></span></div>
@@ -522,6 +582,115 @@ const observer = new IntersectionObserver((entries) => {
 }, { rootMargin: '-110px 0px -75% 0px' });
 
 sections.forEach(s => observer.observe(s));
+</script>
+
+
+  <div class="ship-overlay" id="shipOverlay" aria-hidden="true">
+    <div class="ship-modal" role="dialog" aria-modal="true" aria-labelledby="shipTitle" tabindex="-1">
+      <div class="ship-head">
+        <h2 id="shipTitle">TRA CỨU PHÍ SHIP</h2>
+        <button type="button" class="ship-close" id="shipClose" aria-label="Đóng">×</button>
+      </div>
+      <div class="ship-body">
+        <div class="ship-free">
+          <div class="big">FREESHIP DƯỚI 2 KM</div>
+          <div class="sub">Áp dụng từ 18h30 – 21h00</div>
+        </div>
+        <p class="ship-guide">Vui lòng tra cứu địa chỉ trên Google Maps, chọn <b>tuyến đường ô tô có số km ngắn nhất</b></p>
+        <a class="ship-map-btn" id="shipMapBtn" target="_blank" rel="noopener">📍 Mở Google Maps</a>
+        <label class="ship-label" for="shipKm">Số km trên Google Maps</label>
+        <div class="ship-input-wrap">
+          <input id="shipKm" type="text" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: 3,4">
+          <span>km</span>
+        </div>
+        <div class="ship-result" id="shipResult" aria-live="polite"></div>
+        <p class="ship-note">Phí giao hàng chính thức sẽ được nhân viên xác nhận khi đặt đơn.</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ===== TRA CUU PHI SHIP =====
+// Chinh cac hang so tai day khi doi chinh sach phi ship
+const SHIP = {
+  PER_KM: 5000,          // phi moi km (da lam tron)
+  BASE: 5000,            // phi co ban cong them
+  MAX_KM: 12,            // khoang cach toi da (km thuc te, chua lam tron)
+  FREE_UNDER_KM: 2,      // freeship neu khoang cach thuc te < so nay
+  FREE_HOURS: '18h30–21h00',
+  FANPAGE_URL: 'https://www.facebook.com/shipdoandemhaky',
+  MAPS_URL: 'https://www.google.com/maps/dir/?api=1&origin=%C4%90%C3%A0n%20X%C3%A3%20T%E1%BA%AFc%2C%20ph%E1%BB%91%20X%C3%A3%20%C4%90%C3%A0n%2C%20%C4%90%E1%BB%91ng%20%C4%90a%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam&travelmode=driving'
+};
+
+// Tinh phi ship tu chuoi nhap vao. Tra ve object mo ta trang thai.
+function shipCalc(raw) {
+  const text = String(raw == null ? '' : raw).trim().replace(',', '.');
+  if (text === '') return { status: 'empty' };
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(text)) return { status: 'invalid' };
+  const km = parseFloat(text);
+  if (!isFinite(km) || km <= 0) return { status: 'invalid' };
+  if (km > SHIP.MAX_KM) return { status: 'far', km: km };
+  const rounded = Math.round(km);
+  return {
+    status: 'ok',
+    km: km,
+    rounded: rounded,
+    fee: rounded * SHIP.PER_KM + SHIP.BASE,
+    freeship: km < SHIP.FREE_UNDER_KM
+  };
+}
+
+(function () {
+  const overlay = document.getElementById('shipOverlay');
+  const modal = overlay.querySelector('.ship-modal');
+  const input = document.getElementById('shipKm');
+  const result = document.getElementById('shipResult');
+  const money = n => n.toLocaleString('vi-VN') + 'đ';
+  document.getElementById('shipMapBtn').href = SHIP.MAPS_URL;
+
+  function render() {
+    const r = shipCalc(input.value);
+    result.className = 'ship-result';
+    if (r.status === 'empty') {
+      result.innerHTML = '<div class="hint">Nhập số km để xem phí giao hàng</div>';
+    } else if (r.status === 'invalid') {
+      result.innerHTML = '<div class="err">Vui lòng nhập số km hợp lệ (lớn hơn 0), ví dụ 3,4</div>';
+    } else if (r.status === 'far') {
+      result.className = 'ship-result far';
+      result.innerHTML = '<div class="far-msg">Bạn vui lòng nhắn tin qua Fanpage HakyFood để nhân viên kiểm tra và xác nhận khả năng giao hàng nhé!</div>' +
+        '<a class="ship-fb-btn" href="' + SHIP.FANPAGE_URL + '" target="_blank" rel="noopener">Nhắn tin Fanpage HakyFood</a>';
+    } else {
+      result.className = 'ship-result ok';
+      result.innerHTML = '<div class="lbl">Phí giao hàng dự kiến</div>' +
+        '<div class="fee">' + money(r.fee) + '</div>' +
+        (r.freeship ? '<div class="free-note">Freeship nếu đặt hàng từ ' + SHIP.FREE_HOURS + '</div>' : '');
+    }
+    try { sessionStorage.setItem('shipKm', input.value); } catch (e) {}
+  }
+
+  function open() {
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    modal.focus();
+  }
+  function close() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('shipOpen').addEventListener('click', open);
+  document.getElementById('shipClose').addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+  });
+  input.addEventListener('input', render);
+
+  try { const saved = sessionStorage.getItem('shipKm'); if (saved) input.value = saved; } catch (e) {}
+  render();
+})();
 </script>
 
 </body>
